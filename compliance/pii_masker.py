@@ -66,8 +66,23 @@ def build_analyzer() -> AnalyzerEngine:
     return AnalyzerEngine(nlp_engine=nlp_engine, supported_languages=["en"])
 
 
-ANALYZER = build_analyzer()
-ANONYMIZER = AnonymizerEngine()
+_ANALYZER: AnalyzerEngine | None = None
+_ANONYMIZER: AnonymizerEngine | None = None
+
+
+def get_analyzer() -> AnalyzerEngine:
+    """Build the spaCy-backed analyzer on first use, not at import time."""
+    global _ANALYZER
+    if _ANALYZER is None:
+        _ANALYZER = build_analyzer()
+    return _ANALYZER
+
+
+def get_anonymizer() -> AnonymizerEngine:
+    global _ANONYMIZER
+    if _ANONYMIZER is None:
+        _ANONYMIZER = AnonymizerEngine()
+    return _ANONYMIZER
 
 
 def connect_db():
@@ -89,12 +104,12 @@ def mask_text(text: str) -> str:
     if not text:
         return text
 
-    results = ANALYZER.analyze(
+    results = get_analyzer().analyze(
         text=text,
         language="en",
         entities=ANALYZER_ENTITIES,
     )
-    masked = ANONYMIZER.anonymize(text=text, analyzer_results=results).text
+    masked = get_anonymizer().anonymize(text=text, analyzer_results=results).text
     for pattern, replacement in FALLBACK_PATTERNS:
         masked = pattern.sub(replacement, masked)
     return masked
