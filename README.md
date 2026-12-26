@@ -378,7 +378,7 @@ The fuller production-readiness plan is in [ROADMAP.md](ROADMAP.md), and the cur
 
 Built by **Saneeth Sunkari**.
 
-- LinkedIn: [https://www.linkedin.com/in/saneeth-sunkari-329391313](https://www.linkedin.com/in/saneeth-sunkari-329391313)
+- LinkedIn: [https://www.linkedin.com/in/ssaneeth](https://www.linkedin.com/in/ssaneeth)
 - Project 1: [https://github.com/SaneethSunkari/Ai-Business-Analyst](https://github.com/SaneethSunkari/Ai-Business-Analyst)
 
 ## License
